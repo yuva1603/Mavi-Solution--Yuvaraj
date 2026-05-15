@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Monitronix — Engineered for Reliability</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #04080f;
+  --bg2: #080f1a;
+  --bg3: #0b1525;
+  --surface: #0e1c2f;
+  --g: #00e87a;
+  --g2: #00ffaa;
+  --cyan: #00cfff;
+  --red: #ff4444;
+  --amber: #ffb347;
+  --text: #ddeeff;
+  --muted: #6b8099;
+  --border: rgba(0,232,122,0.12);
+  --border2: rgba(0,207,255,0.14);
+  --font-h: 'Syne', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-b: 'DM Sans', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-b);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--g); border-radius: 4px; }
+
+/* ── SELECTION ── */
+::selection { background: rgba(0,232,122,0.25); color: var(--g2); }
+
+/* ── GRID BACKGROUND ── */
+.grid-bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0,232,122,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,232,122,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 0%, black 40%, transparent 100%);
+}
+
+/* ── NAVBAR ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 0 5%;
+  height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(4,8,15,0.72);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+nav.scrolled { background: rgba(4,8,15,0.95); box-shadow: 0 4px 40px rgba(0,0,0,0.5); }
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-h); font-size: 1.25rem; font-weight: 800;
+  color: var(--text); text-decoration: none; letter-spacing: -0.02em;
+}
+.nav-logo .logo-icon {
+  width: 34px; height: 34px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--g), var(--cyan));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; font-weight: 700; color: var(--bg); font-family: var(--font-mono);
+}
+.logo-dot { color: var(--g); }
+.nav-links {
+  display: flex; align-items: center; gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500;
+  transition: color 0.2s; letter-spacing: 0.02em; text-transform: uppercase; font-size: 0.78rem;
+}
+.nav-links a:hover { color: var(--g); }
+.nav-links .status-pill {
+  display: flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono); font-size: 0.7rem; color: var(--g);
+  border: 1px solid rgba(0,232,122,0.3); padding: 4px 10px; border-radius: 100px;
+  background: rgba(0,232,122,0.06);
+}
+.pulse-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--g);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,232,122,0.6); }
+  50% { opacity: 0.7; box-shadow: 0 0 0 5px rgba(0,232,122,0); }
+}
+.nav-cta {
+  background: var(--g); color: var(--bg); border: none; cursor: pointer;
+  padding: 9px 22px; border-radius: 6px;
+  font-family: var(--font-b); font-weight: 600; font-size: 0.85rem;
+  transition: all 0.2s ease; letter-spacing: 0.01em;
+}
+.nav-cta:hover { background: var(--g2); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,232,122,0.3); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 120px 5% 80px;
+  position: relative; text-align: center;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 0.72rem; color: var(--cyan);
+  border: 1px solid rgba(0,207,255,0.25); padding: 6px 14px; border-radius: 100px;
+  background: rgba(0,207,255,0.07); margin-bottom: 2rem;
+  animation: fadeUp 0.8s ease 0.1s both;
+}
+.hero-badge i { font-size: 0.7rem; }
+.hero-title {
+  font-family: var(--font-h); font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight: 800; line-height: 1.08; letter-spacing: -0.04em;
+  max-width: 900px; margin-bottom: 1.5rem;
+  animation: fadeUp 0.8s ease 0.2s both;
+}
+.hero-title .g { color: var(--g); }
+.hero-title .c { color: var(--cyan); }
+.hero-sub {
+  font-size: 1.1rem; color: var(--muted); max-width: 600px; margin: 0 auto 2.5rem;
+  font-weight: 300; line-height: 1.8;
+  animation: fadeUp 0.8s ease 0.35s both;
+}
+.hero-cta-row {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  animation: fadeUp 0.8s ease 0.45s both;
+}
+.btn-primary {
+  background: var(--g); color: var(--bg); border: none; cursor: pointer;
+  padding: 14px 32px; border-radius: 8px;
+  font-family: var(--font-b); font-weight: 600; font-size: 0.95rem;
+  transition: all 0.25s ease; text-decoration: none; display: inline-block;
+}
+.btn-primary:hover { background: var(--g2); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,232,122,0.35); }
+.btn-outline {
+  background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.15); cursor: pointer;
+  padding: 14px 32px; border-radius: 8px;
+  font-family: var(--font-b); font-weight: 500; font-size: 0.95rem;
+  transition: all 0.25s ease; text-decoration: none; display: inline-block;
+}
+.btn-outline:hover { border-color: var(--g); color: var(--g); transform: translateY(-2px); }
+
+/* Hero Metrics Bar */
+.hero-metrics {
+  display: flex; align-items: center; gap: 0; margin-top: 4rem;
+  border: 1px solid var(--border); border-radius: 12px;
+  overflow: hidden; background: rgba(14,28,47,0.6); backdrop-filter: blur(12px);
+  width: 100%; max-width: 720px;
+  animation: fadeUp 0.8s ease 0.55s both;
+}
+.hero-metric {
+  flex: 1; padding: 1.2rem 1.5rem; text-align: center;
+  border-right: 1px solid var(--border);
+  position: relative;
+}
+.hero-metric:last-child { border-right: none; }
+.hero-metric .val {
+  font-family: var(--font-mono); font-size: 1.8rem; font-weight: 700; color: var(--g);
+  display: block; line-height: 1;
+}
+.hero-metric .lbl {
+  font-size: 0.72rem; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.08em;
+}
+.hero-metric .trend {
+  font-size: 0.65rem; color: var(--g); font-family: var(--font-mono);
+  margin-top: 2px;
+}
+
+/* Terminal window in hero */
+.hero-terminal {
+  width: 100%; max-width: 680px; margin-top: 2rem;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+  animation: fadeUp 0.8s ease 0.65s both;
+  text-align: left;
+}
+.terminal-header {
+  display: flex; align-items: center; gap: 6px;
+  padding: 10px 14px; background: var(--bg3); border-bottom: 1px solid var(--border);
+}
+.t-dot { width: 10px; height: 10px; border-radius: 50%; }
+.t-dot.red { background: #ff5f56; }
+.t-dot.yellow { background: #ffbd2e; }
+.t-dot.green { background: #27c93f; }
+.terminal-title { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); margin-left: auto; }
+.terminal-body { padding: 16px; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.8; }
+.t-line { display: flex; gap: 8px; }
+.t-prompt { color: var(--g); }
+.t-cmd { color: var(--text); }
+.t-out { color: var(--muted); padding-left: 16px; }
+.t-success { color: var(--g); padding-left: 16px; }
+.t-warn { color: var(--amber); padding-left: 16px; }
+.t-cursor { display: inline-block; width: 8px; height: 14px; background: var(--g); animation: blink 1s step-end infinite; vertical-align: middle; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ── SECTION UTILS ── */
+section { position: relative; z-index: 1; padding: 100px 5%; }
+.section-label {
+  font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase;
+  letter-spacing: 0.14em; color: var(--g); margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-label::before {
+  content: ''; display: inline-block; width: 24px; height: 1px; background: var(--g);
+}
+h2.section-title {
+  font-family: var(--font-h); font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800; letter-spacing: -0.03em; margin-bottom: 1rem; line-height: 1.12;
+}
+.section-sub { font-size: 1rem; color: var(--muted); max-width: 560px; line-height: 1.8; }
+
+/* ── MARQUEE STRIP ── */
+.marquee-strip {
+  background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 16px 0; overflow: hidden; white-space: nowrap;
+}
+.marquee-inner {
+  display: inline-flex; gap: 0;
+  animation: marquee 22s linear infinite;
+}
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.marquee-item {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted);
+  padding: 0 2.5rem; border-right: 1px solid var(--border);
+}
+.marquee-item .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--g); }
+
+/* ── ABOUT / PILLARS ── */
+.pillars-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5px; margin-top: 3.5rem;
+  border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden;
+}
+.pillar-card {
+  background: var(--bg2); padding: 2rem 1.75rem;
+  transition: background 0.3s ease;
+  position: relative; overflow: hidden;
+}
+.pillar-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--g), var(--cyan));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.pillar-card:hover { background: var(--surface); }
+.pillar-card:hover::before { transform: scaleX(1); }
+.pillar-num {
+  font-family: var(--font-mono); font-size: 0.68rem; color: var(--g);
+  letter-spacing: 0.1em; margin-bottom: 0.75rem;
+}
+.pillar-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: rgba(0,232,122,0.1); border: 1px solid rgba(0,232,122,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; margin-bottom: 1rem;
+}
+.pillar-title {
+  font-family: var(--font-h); font-size: 1.05rem; font-weight: 700;
+  margin-bottom: 0.5rem; letter-spacing: -0.01em;
+}
+.pillar-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
+.pillar-badge {
+  display: inline-block; margin-top: 1rem;
+  font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.08em;
+  color: var(--g); background: rgba(0,232,122,0.1); border: 1px solid rgba(0,232,122,0.2);
+  padding: 3px 10px; border-radius: 100px; text-transform: uppercase;
+}
+
+/* ── SERVICES ── */
+.services-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1px; margin-top: 3.5rem;
+  border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+  background: var(--border);
+}
+.service-card {
+  background: var(--bg2); padding: 2rem 1.75rem;
+  cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden;
+  group: hover;
+}
+.service-card::after {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at top left, rgba(0,232,122,0.06) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.4s ease;
+}
+.service-card:hover { background: var(--bg3); }
+.service-card:hover::after { opacity: 1; }
+.service-icon-wrap {
+  width: 50px; height: 50px; border-radius: 12px;
+  background: rgba(0,207,255,0.08); border: 1px solid rgba(0,207,255,0.18);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; margin-bottom: 1.25rem;
+  transition: all 0.3s ease;
+}
+.service-card:hover .service-icon-wrap {
+  background: rgba(0,232,122,0.12); border-color: rgba(0,232,122,0.3);
+}
+.service-title {
+  font-family: var(--font-h); font-size: 1.05rem; font-weight: 700;
+  margin-bottom: 0.6rem; letter-spacing: -0.01em;
+}
+.service-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.25rem; }
+.service-tools {
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.tool-tag {
+  font-family: var(--font-mono); font-size: 0.65rem; color: var(--cyan);
+  background: rgba(0,207,255,0.08); border: 1px solid rgba(0,207,255,0.2);
+  padding: 3px 9px; border-radius: 4px;
+}
+.service-arrow {
+  position: absolute; top: 1.75rem; right: 1.75rem;
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; color: var(--muted);
+  transition: all 0.3s ease;
+}
+.service-card:hover .service-arrow { border-color: var(--g); color: var(--g); transform: rotate(45deg); }
+
+/* ── AI INTELLIGENCE ── */
+.ai-section { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.ai-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+  align-items: center; margin-top: 3.5rem;
+}
+.ai-feature { margin-bottom: 2.5rem; }
+.ai-feature-label {
+  font-family: var(--font-mono); font-size: 0.68rem; color: var(--g);
+  text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;
+}
+.ai-feature-title {
+  font-family: var(--font-h); font-size: 1.2rem; font-weight: 700;
+  margin-bottom: 0.5rem; letter-spacing: -0.02em;
+}
+.ai-feature-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+.ai-stat {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 0.75rem;
+  font-family: var(--font-mono); font-size: 0.8rem; color: var(--g);
+  background: rgba(0,232,122,0.08); border: 1px solid rgba(0,232,122,0.18);
+  padding: 5px 12px; border-radius: 6px;
+}
+
+/* Alert Storm Visualizer */
+.alert-viz {
+  background: var(--bg3); border: 1px solid var(--border); border-radius: 14px;
+  padding: 1.5rem; position: relative; overflow: hidden;
+}
+.viz-tabs { display: flex; gap: 0; margin-bottom: 1.25rem; }
+.viz-tab {
+  flex: 1; padding: 8px; text-align: center;
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em;
+  cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s;
+  color: var(--muted); text-transform: uppercase;
+}
+.viz-tab.active { color: var(--g); border-bottom-color: var(--g); }
+.alert-before { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.alert-dot {
+  height: 18px; border-radius: 3px;
+  animation: alertFlicker 0.3s ease infinite alternate;
+  animation-delay: calc(var(--d) * 0.05s);
+}
+.alert-dot.crit { background: var(--red); }
+.alert-dot.warn { background: var(--amber); }
+.alert-dot.info { background: var(--cyan); }
+@keyframes alertFlicker { from { opacity: 0.4; } to { opacity: 1; } }
+.alert-after {
+  background: rgba(0,232,122,0.07); border: 1px solid rgba(0,232,122,0.2);
+  border-radius: 8px; padding: 1rem 1.25rem;
+}
+.after-line {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-mono); font-size: 0.78rem;
+}
+.after-line .check { color: var(--g); font-size: 1rem; }
+.after-msg { color: var(--text); }
+.after-tag { color: var(--g); }
+.viz-stat-row { display: flex; gap: 1rem; margin-top: 1rem; }
+.viz-stat {
+  flex: 1; background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem; text-align: center;
+}
+.viz-stat .num { font-family: var(--font-mono); font-size: 1.4rem; font-weight: 700; color: var(--g); }
+.viz-stat .lbl { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* ── CASE STUDY METRICS ── */
+.metrics-section {
+  text-align: center;
+}
+.metrics-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  margin-top: 3.5rem;
+  border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+  background: var(--border);
+}
+.metric-card {
+  background: var(--bg2); padding: 2.5rem 1.5rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  transition: background 0.3s ease;
+}
+.metric-card:hover { background: var(--surface); }
+.metric-number {
+  font-family: var(--font-mono); font-size: 3rem; font-weight: 700;
+  color: var(--g); line-height: 1;
+}
+.metric-number span { font-size: 1.5rem; }
+.metric-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.metric-desc { font-size: 0.8rem; color: var(--text); opacity: 0.7; margin-top: 0.25rem; }
+
+/* ── TECH STACK ── */
+.stack-section { text-align: center; }
+.stack-categories { margin-top: 3.5rem; }
+.stack-cat { margin-bottom: 2.5rem; }
+.stack-cat-label {
+  font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.stack-cat-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+.stack-tools { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.stack-tool {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 18px;
+  font-family: var(--font-mono); font-size: 0.8rem; color: var(--text);
+  transition: all 0.25s ease; cursor: default;
+}
+.stack-tool:hover { border-color: var(--g); color: var(--g); transform: translateY(-2px); background: rgba(0,232,122,0.05); }
+.stack-tool .icon { font-size: 1rem; }
+
+/* ── ODC SECTION ── */
+.odc-section {
+  background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.odc-grid {
+  display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem;
+  align-items: center; margin-top: 3rem;
+}
+.odc-features { display: flex; flex-direction: column; gap: 1.5rem; }
+.odc-feature {
+  display: flex; gap: 1rem; align-items: flex-start;
+  padding: 1.25rem; background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 10px; transition: border-color 0.2s ease;
+}
+.odc-feature:hover { border-color: rgba(0,232,122,0.3); }
+.odc-feature-icon {
+  width: 38px; height: 38px; border-radius: 8px; flex-shrink: 0;
+  background: rgba(0,232,122,0.1); border: 1px solid rgba(0,232,122,0.2);
+  display: flex; align-items: center; justify-content: center; font-size: 1rem;
+}
+.odc-feature-title { font-family: var(--font-h); font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem; }
+.odc-feature-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+.odc-board {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+}
+.odc-board-header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between;
+  font-family: var(--font-mono); font-size: 0.75rem;
+}
+.odc-board-title { color: var(--text); }
+.odc-board-status { color: var(--g); }
+.sprint-col { padding: 1rem; }
+.sprint-header {
+  font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.75rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.sprint-count {
+  background: rgba(0,232,122,0.12); color: var(--g); border-radius: 100px;
+  width: 18px; height: 18px; display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem;
+}
+.sprint-cards { display: flex; flex-direction: column; gap: 8px; }
+.sprint-card {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 8px;
+  padding: 0.75rem;
+}
+.sprint-card-title { font-size: 0.8rem; font-weight: 500; margin-bottom: 0.4rem; }
+.sprint-card-meta { font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted); }
+.sprint-card-tag {
+  display: inline-block; margin-top: 0.5rem;
+  font-family: var(--font-mono); font-size: 0.6rem;
+  padding: 2px 7px; border-radius: 3px;
+}
+.tag-be { background: rgba(0,207,255,0.12); color: var(--cyan); }
+.tag-fe { background: rgba(0,232,122,0.1); color: var(--g); }
+.tag-infra { background: rgba(255,179,71,0.1); color: var(--amber); }
+.sprint-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--border); }
+.sprint-col-inner { background: var(--bg3); }
+
+/* ── CONTACT CTA ── */
+.cta-section {
+  text-align: center;
+  background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0,232,122,0.06) 0%, transparent 70%);
+}
+.cta-section h2 { margin-bottom: 1rem; }
+.cta-section p { color: var(--muted); margin-bottom: 2.5rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+.cta-cards {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 3rem;
+}
+.cta-card {
+  flex: 1; min-width: 200px; max-width: 260px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+  text-decoration: none; color: var(--text);
+  transition: all 0.3s ease;
+}
+.cta-card:hover { border-color: var(--g); transform: translateY(-4px); box-shadow: 0 20px 48px rgba(0,0,0,0.4); background: var(--surface); }
+.cta-card-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: rgba(0,232,122,0.1); border: 1px solid rgba(0,232,122,0.2);
+  display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+}
+.cta-card-title { font-family: var(--font-h); font-weight: 700; font-size: 0.95rem; }
+.cta-card-sub { font-size: 0.8rem; color: var(--muted); }
+.onboarding-row {
+  display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+  margin-top: 3rem;
+}
+.onboard-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.85rem; color: var(--muted);
+}
+.onboard-item .check { color: var(--g); font-size: 0.9rem; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--bg2); border-top: 1px solid var(--border);
+  padding: 4rem 5% 2rem;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+  margin-bottom: 3rem;
+}
+.footer-brand .nav-logo { margin-bottom: 1rem; }
+.footer-brand p { font-size: 0.875rem; color: var(--muted); line-height: 1.7; max-width: 280px; }
+.footer-col h4 {
+  font-family: var(--font-h); font-size: 0.85rem; font-weight: 700;
+  margin-bottom: 1rem; letter-spacing: 0.02em;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-col ul a {
+  font-size: 0.83rem; color: var(--muted); text-decoration: none;
+  transition: color 0.2s; display: flex; align-items: center; gap: 6px;
+}
+.footer-col ul a:hover { color: var(--g); }
+.footer-bottom {
+  border-top: 1px solid var(--border); padding-top: 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-copy { font-size: 0.78rem; color: var(--muted); font-family: var(--font-mono); }
+.footer-status {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 0.72rem; color: var(--g);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ── HERO GLOW ORBS ── */
+.orb {
+  position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none;
+  animation: orbFloat 8s ease-in-out infinite;
+}
+.orb-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(0,232,122,0.12), transparent 70%);
+  top: -150px; left: -100px;
+}
+.orb-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(0,207,255,0.1), transparent 70%);
+  top: 10%; right: -80px;
+  animation-delay: -4s;
+}
+@keyframes orbFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-30px) scale(1.05); }
+}
+
+/* ── PROGRESS BARS ── */
+.progress-bar-wrap { margin-top: 0.75rem; }
+.progress-label { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.progress-label span:first-child { font-size: 0.8rem; color: var(--muted); }
+.progress-label span:last-child { font-family: var(--font-mono); font-size: 0.78rem; color: var(--g); }
+.progress-track {
+  height: 4px; background: rgba(255,255,255,0.06); border-radius: 100px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; border-radius: 100px;
+  background: linear-gradient(90deg, var(--g), var(--cyan));
+  transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 0;
+}
+
+/* SLA timeline */
+.sla-row {
+  display: flex; align-items: center; gap: 1rem; padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.sla-row:last-child { border-bottom: none; }
+.sla-service { font-size: 0.85rem; font-weight: 500; flex: 1; }
+.sla-bar-outer { flex: 2; height: 6px; background: rgba(255,255,255,0.05); border-radius: 100px; overflow: hidden; }
+.sla-bar-inner { height: 100%; border-radius: 100px; background: var(--g); }
+.sla-pct { font-family: var(--font-mono); font-size: 0.78rem; color: var(--g); min-width: 50px; text-align: right; }
+
+/* mobile */
+@media (max-width: 900px) {
+  .ai-grid, .odc-grid, .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+  .sprint-cols { grid-template-columns: 1fr; }
+  .hero-terminal { display: none; }
+  .nav-links li:not(:last-child):not(:nth-last-child(2)) { display: none; }
+}
+@media (max-width: 600px) {
+  .metrics-grid { grid-template-columns: 1fr 1fr; }
+  section { padding: 70px 4%; }
+}
+</style>
+</head>
+<body>
+
+<!-- Grid Background -->
+<div class="grid-bg"></div>
+
+<!-- ─────────── NAVBAR ─────────── -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">MX</div>
+    Monitronix<span class="logo-dot">.</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#ai">AI Layer</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li>
+      <div class="status-pill">
+        <div class="pulse-dot"></div>
+        All Systems Operational
+      </div>
+    </li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started →</button>
+</nav>
+
+<!-- ─────────── HERO ─────────── -->
+<section class="hero" id="home">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="hero-badge">
+    <div class="pulse-dot"></div>
+    SRE-as-a-Service · DevOps · CloudOps · Offshore Dev
+  </div>
+
+  <h1 class="hero-title">
+    We Don't Just Build.<br>
+    We <span class="g">Engineer</span> <span class="c">Reliability.</span>
+  </h1>
+
+  <p class="hero-sub">
+    Maxi Vision bridges the gap between shipping code and staying online —
+    proactive SRE, intelligent monitoring, and high-performance infrastructure
+    for companies that can't afford downtime.
+  </p>
+
+  <div class="hero-cta-row">
+    <a href="#contact" class="btn-primary">Secure Your Infrastructure</a>
+    <a href="#services" class="btn-outline">Explore Services ↓</a>
+  </div>
+
+  <div class="hero-metrics">
+    <div class="hero-metric">
+      <span class="val" data-count="99.98" data-suffix="%">0%</span>
+      <div class="lbl">Uptime SLA</div>
+      <div class="trend">↑ 30-day avg</div>
+    </div>
+    <div class="hero-metric">
+      <span class="val" data-count="85" data-suffix="%" data-prefix="↓">0</span>
+      <div class="lbl">MTTR Reduction</div>
+      <div class="trend">vs. industry avg</div>
+    </div>
+    <div class="hero-metric">
+      <span class="val" data-count="99" data-suffix="%" data-prefix="↓">0</span>
+      <div class="lbl">Alert Volume Cut</div>
+      <div class="trend">AI aggregation</div>
+    </div>
+    <div class="hero-metric">
+      <span class="val" data-count="3" data-suffix=" days">0</span>
+      <div class="lbl">Onboarding</div>
+      <div class="trend">avg completion</div>
+    </div>
+  </div>
+
+  <div class="hero-terminal">
+    <div class="terminal-header">
+      <div class="t-dot red"></div>
+      <div class="t-dot yellow"></div>
+      <div class="t-dot green"></div>
+      <div class="terminal-title">monitronix-sre ~ live-stream</div>
+    </div>
+    <div class="terminal-body" id="terminal-body">
+      <div class="t-line"><span class="t-prompt">$</span><span class="t-cmd"> monitronix status --cluster prod-882-XQ</span></div>
+      <div class="t-line"><span class="t-out">Connecting to cluster prod-882-XQ...</span></div>
+      <div class="t-line"><span class="t-success">✓ Cluster healthy — 24 pods running, 0 degraded</span></div>
+      <div class="t-line"><span class="t-out">Checking alert queue...</span></div>
+      <div class="t-line"><span class="t-success">✓ AI aggregation active — 450 raw alerts → 1 incident</span></div>
+      <div class="t-line"><span class="t-out">Scanning log anomalies (last 15m)...</span></div>
+      <div class="t-line"><span class="t-warn">⚠ DB connection spike detected at 14:32:07 UTC</span></div>
+      <div class="t-line"><span class="t-success">✓ Auto-remediation triggered — DB restarted, zero impact</span></div>
+      <div class="t-line"><span class="t-prompt">$</span><span class="t-cmd"> <span class="t-cursor"></span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── MARQUEE ─────────── -->
+<div class="marquee-strip">
+  <div class="marquee-inner" id="marquee-inner">
+    <!-- Duplicated for seamless loop -->
+  </div>
+</div>
+
+<!-- ─────────── ABOUT / PILLARS ─────────── -->
+<section id="about">
+  <div class="section-label reveal">Corporate DNA</div>
+  <h2 class="section-title reveal reveal-delay-1">
+    SRE is the Foundation<br>of Everything We Build
+  </h2>
+  <p class="section-sub reveal reveal-delay-2">
+    We move away from reactive firefighting and focus on engineering reliability, automation,
+    and observability into the very fabric of your infrastructure.
+  </p>
+
+  <div class="pillars-grid">
+    <div class="pillar-card reveal">
+      <div class="pillar-num">01 / OBSERVE</div>
+      <div class="pillar-icon">📊</div>
+      <div class="pillar-title">Observability & Monitoring</div>
+      <div class="pillar-desc">Single panes of glass with Grafana, Prometheus, and Datadog — real-time insights across every layer of your stack.</div>
+      <span class="pillar-badge">Enterprise Ready</span>
+    </div>
+    <div class="pillar-card reveal reveal-delay-1">
+      <div class="pillar-num">02 / RESPOND</div>
+      <div class="pillar-icon">🚨</div>
+      <div class="pillar-title">Incident Management</div>
+      <div class="pillar-desc">24/7 proactive on-call rotation via PagerDuty/Opsgenie. Deep root cause analysis that prevents recurrence.</div>
+      <span class="pillar-badge">Enterprise Ready</span>
+    </div>
+    <div class="pillar-card reveal reveal-delay-2">
+      <div class="pillar-num">03 / AUTOMATE</div>
+      <div class="pillar-icon">⚙️</div>
+      <div class="pillar-title">Infrastructure as Code</div>
+      <div class="pillar-desc">Terraform and Ansible-powered environments — version-controlled, repeatable, and zero human error in deployments.</div>
+      <span class="pillar-badge">Enterprise Ready</span>
+    </div>
+    <div class="pillar-card reveal reveal-delay-3">
+      <div class="pillar-num">04 / OPTIMIZE</div>
+      <div class="pillar-icon">⚡</div>
+      <div class="pillar-title">Performance Engineering</div>
+      <div class="pillar-desc">Continuous load testing, capacity planning, and fine-tuning to maximize throughput while cutting cloud costs.</div>
+      <span class="pillar-badge">Enterprise Ready</span>
+    </div>
+    <div class="pillar-card reveal reveal-delay-4">
+      <div class="pillar-num">05 / SCALE</div>
+      <div class="pillar-icon">🌐</div>
+      <div class="pillar-title">Cloud-Native Scaling</div>
+      <div class="pillar-desc">Auto-scaling architecture across AWS, Azure, and GCP — engineered to grow from 100 to 1M+ users without sweat.</div>
+      <span class="pillar-badge">Enterprise Ready</span>
+    </div>
+    <div class="pillar-card reveal reveal-delay-4">
+      <div class="pillar-num">SLA</div>
+      <div style="margin-bottom: 1rem;">
+        <div class="sla-row">
+          <span class="sla-service">Web Tier</span>
+          <div class="sla-bar-outer"><div class="sla-bar-inner sla-animated" data-width="99.98" style="width:0%"></div></div>
+          <span class="sla-pct">99.98%</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-service">API Layer</span>
+          <div class="sla-bar-outer"><div class="sla-bar-inner sla-animated" data-width="99.95" style="width:0%"></div></div>
+          <span class="sla-pct">99.95%</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-service">Database</span>
+          <div class="sla-bar-outer"><div class="sla-bar-inner sla-animated" data-width="99.99" style="width:0%"></div></div>
+          <span class="sla-pct">99.99%</span>
+        </div>
+        <div class="sla-row">
+          <span class="sla-service">Monitoring</span>
+          <div class="sla-bar-outer"><div class="sla-bar-inner sla-animated" data-width="100" style="width:0%"></div></div>
+          <span class="sla-pct">100%</span>
+        </div>
+      </div>
+      <span class="pillar-badge">Live SLA Dashboard</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── SERVICES ─────────── -->
+<section id="services" style="padding-top: 60px;">
+  <div class="section-label reveal">Core Offerings</div>
+  <h2 class="section-title reveal reveal-delay-1">Our Expertise</h2>
+  <p class="section-sub reveal reveal-delay-2">
+    End-to-end reliability and development services built for the modern cloud era.
+  </p>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-arrow">↗</div>
+      <div class="service-icon-wrap">🛡️</div>
+      <div class="service-title">SRE as a Service</div>
+      <div class="service-desc">Proactive incident management, 24/7 on-call response, and deep Root Cause Analysis to ensure maximum platform stability.</div>
+      <div class="service-tools">
+        <span class="tool-tag">PagerDuty</span>
+        <span class="tool-tag">Opsgenie</span>
+        <span class="tool-tag">RCA</span>
+        <span class="tool-tag">On-Call</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-arrow">↗</div>
+      <div class="service-icon-wrap">📡</div>
+      <div class="service-title">Monitoring & Observability</div>
+      <div class="service-desc">Single panes of glass with real-time dashboards, distributed tracing, and intelligent logging pipelines.</div>
+      <div class="service-tools">
+        <span class="tool-tag">Grafana</span>
+        <span class="tool-tag">Prometheus</span>
+        <span class="tool-tag">Datadog</span>
+        <span class="tool-tag">Jaeger</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-arrow">↗</div>
+      <div class="service-icon-wrap">🔧</div>
+      <div class="service-title">DevOps Automation</div>
+      <div class="service-desc">Streamlining deployment cycles with high-performance CI/CD pipelines and Infrastructure as Code at scale.</div>
+      <div class="service-tools">
+        <span class="tool-tag">Terraform</span>
+        <span class="tool-tag">Ansible</span>
+        <span class="tool-tag">Jenkins</span>
+        <span class="tool-tag">GitHub Actions</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-arrow">↗</div>
+      <div class="service-icon-wrap">☁️</div>
+      <div class="service-title">CloudOps</div>
+      <div class="service-desc">Comprehensive cloud management — cost optimization, dynamic auto-scaling, multi-region failover, and disaster recovery.</div>
+      <div class="service-tools">
+        <span class="tool-tag">AWS</span>
+        <span class="tool-tag">Azure</span>
+        <span class="tool-tag">GCP</span>
+        <span class="tool-tag">FinOps</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-arrow">↗</div>
+      <div class="service-icon-wrap">🚀</div>
+      <div class="service-title">Performance Engineering</div>
+      <div class="service-desc">Rigorous load testing, capacity planning, and infrastructure-level fine-tuning to eliminate bottlenecks before users feel them.</div>
+      <div class="service-tools">
+        <span class="tool-tag">k6</span>
+        <span class="tool-tag">Locust</span>
+        <span class="tool-tag">APM</span>
+        <span class="tool-tag">Profiling</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-arrow">↗</div>
+      <div class="service-icon-wrap">🏗️</div>
+      <div class="service-title">Web Hosting for SMBs</div>
+      <div class="service-desc">Reliable, high-speed managed hosting environments engineered for growing brands — secure, optimized, and fully monitored.</div>
+      <div class="service-tools">
+        <span class="tool-tag">Managed</span>
+        <span class="tool-tag">SSL/TLS</span>
+        <span class="tool-tag">CDN</span>
+        <span class="tool-tag">DDoS Shield</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── AI INTELLIGENCE LAYER ─────────── -->
+<section class="ai-section" id="ai">
+  <div class="section-label reveal">Intelligence Layer</div>
+  <h2 class="section-title reveal reveal-delay-1">The Monitronix AI Advantage</h2>
+  <p class="section-sub reveal reveal-delay-2">
+    We turn 500 screams into one calm conversation.
+    AI-native operations that eliminate noise and accelerate recovery.
+  </p>
+
+  <div class="ai-grid">
+    <div class="reveal">
+      <div class="ai-feature">
+        <div class="ai-feature-label">01 · Aggregation</div>
+        <div class="ai-feature-title">Smart Alert Aggregation</div>
+        <div class="ai-feature-desc">When a server goes down, it typically fires hundreds of correlated alerts. Our AI engine groups them into one single root-cause incident, eliminating alert storms and engineer burnout.</div>
+        <div class="ai-stat">
+          <span>📉</span>
+          <span>450 alerts → 1 clean notification</span>
+        </div>
+      </div>
+
+      <div class="ai-feature">
+        <div class="ai-feature-label">02 · Analysis</div>
+        <div class="ai-feature-title">AI-Powered Log Analysis</div>
+        <div class="ai-feature-desc">Scanning thousands of log lines in seconds, our engine finds the needle in the haystack — the exact anomaly that triggered the incident, with contextual reasoning.</div>
+        <div class="ai-stat">
+          <span>⚡</span>
+          <span>4 hours → 4 seconds. MTTR ↓85%</span>
+        </div>
+      </div>
+
+      <div class="ai-feature">
+        <div class="ai-feature-label">03 · Healing</div>
+        <div class="ai-feature-title">Self-Healing Systems</div>
+        <div class="ai-feature-desc">Automated runbooks triggered by pattern detection — pods restarted, connections drained, traffic re-routed, all without waking a human engineer at 3 AM.</div>
+        <div class="ai-stat">
+          <span>🔄</span>
+          <span>Zero-touch remediation active</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-2">
+      <div class="alert-viz">
+        <div class="viz-tabs">
+          <div class="viz-tab active" id="tab-before" onclick="switchViz('before')">Before Monitronix</div>
+          <div class="viz-tab" id="tab-after" onclick="switchViz('after')">After Monitronix</div>
+        </div>
+
+        <div id="viz-before">
+          <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--red); margin-bottom: 0.75rem;">
+            🔴 ALERT STORM — 450 simultaneous alerts fired
+          </div>
+          <div class="alert-before" id="alert-grid"></div>
+          <div style="margin-top: 1rem; padding: 0.75rem; background: rgba(255,68,68,0.08); border: 1px solid rgba(255,68,68,0.2); border-radius: 6px;">
+            <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--red);">CEO PHONE: 450 UNREAD ALERTS</div>
+            <div style="font-size: 0.78rem; color: var(--muted); margin-top: 4px;">Engineers paralysed. Root cause unknown. Panic mode.</div>
+          </div>
+        </div>
+
+        <div id="viz-after" style="display:none;">
+          <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--g); margin-bottom: 0.75rem;">
+            ✅ AI AGGREGATION — 1 consolidated incident
+          </div>
+          <div class="alert-after">
+            <div class="after-line">
+              <span class="check">✓</span>
+              <span class="after-msg">Root cause identified: <span class="after-tag">DB connection pool exhausted</span></span>
+            </div>
+            <div class="after-line" style="margin-top: 6px;">
+              <span class="check">✓</span>
+              <span class="after-msg">Auto-remediation: <span class="after-tag">DB restarted in 12s</span></span>
+            </div>
+            <div class="after-line" style="margin-top: 6px;">
+              <span class="check">✓</span>
+              <span class="after-msg">Customer impact: <span class="after-tag">ZERO</span></span>
+            </div>
+          </div>
+          <div style="margin-top: 1rem; padding: 0.75rem; background: rgba(0,232,122,0.07); border: 1px solid rgba(0,232,122,0.2); border-radius: 6px;">
+            <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--g);">NOTIFICATION SENT: 1 CLEAN SUMMARY</div>
+            <div style="font-size: 0.78rem; color: var(--muted); margin-top: 4px;">Engineers slept. CEO calm. Platform stable.</div>
+          </div>
+        </div>
+
+        <div class="viz-stat-row">
+          <div class="viz-stat">
+            <div class="num">85%</div>
+            <div class="lbl">MTTR Reduction</div>
+          </div>
+          <div class="viz-stat">
+            <div class="num">99%</div>
+            <div class="lbl">Alert Noise Cut</div>
+          </div>
+          <div class="viz-stat">
+            <div class="num">0</div>
+            <div class="lbl">Customer Impact</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── CASE STUDY METRICS ─────────── -->
+<section class="metrics-section">
+  <div class="section-label reveal" style="justify-content: center;">Operational Success</div>
+  <h2 class="section-title reveal reveal-delay-1">Results That Speak<br>For Themselves</h2>
+  <p class="section-sub reveal reveal-delay-2" style="margin: 0 auto;">
+    Real numbers from production deployments across our managed client base.
+  </p>
+
+  <div class="metrics-grid">
+    <div class="metric-card reveal">
+      <div class="metric-number"><span class="counter" data-target="85" data-suffix="%">0%</span></div>
+      <div class="metric-label">MTTR Reduction</div>
+      <div class="metric-desc">Avg across all clients</div>
+    </div>
+    <div class="metric-card reveal reveal-delay-1">
+      <div class="metric-number"><span class="counter" data-target="99" data-suffix="%">0%</span></div>
+      <div class="metric-label">Alert Volume Cut</div>
+      <div class="metric-desc">AI aggregation layer</div>
+    </div>
+    <div class="metric-card reveal reveal-delay-2">
+      <div class="metric-number"><span class="counter" data-target="3" data-suffix="–5 days">0</span></div>
+      <div class="metric-label">Onboarding Time</div>
+      <div class="metric-desc">From signup to live</div>
+    </div>
+    <div class="metric-card reveal reveal-delay-3">
+      <div class="metric-number"><span class="counter" data-target="99.98" data-suffix="%" data-decimals="2">0%</span></div>
+      <div class="metric-label">Uptime Delivered</div>
+      <div class="metric-desc">30-day rolling SLA</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── TECH STACK ─────────── -->
+<section class="stack-section" id="stack">
+  <div class="section-label reveal" style="justify-content: center;">Trusted Tooling</div>
+  <h2 class="section-title reveal reveal-delay-1">The Monitronix Stack</h2>
+  <p class="section-sub reveal reveal-delay-2" style="margin: 0 auto;">
+    Industry-standard tools, battle-tested configurations, and zero proprietary lock-in.
+  </p>
+
+  <div class="stack-categories reveal reveal-delay-2">
+    <div class="stack-cat">
+      <div class="stack-cat-label">Cloud Infrastructure</div>
+      <div class="stack-tools">
+        <div class="stack-tool"><span class="icon">☁️</span> AWS</div>
+        <div class="stack-tool"><span class="icon">🔷</span> Azure</div>
+        <div class="stack-tool"><span class="icon">🌐</span> GCP</div>
+      </div>
+    </div>
+    <div class="stack-cat">
+      <div class="stack-cat-label">Containerization & Orchestration</div>
+      <div class="stack-tools">
+        <div class="stack-tool"><span class="icon">🐳</span> Docker</div>
+        <div class="stack-tool"><span class="icon">⚓</span> Kubernetes</div>
+        <div class="stack-tool"><span class="icon">🔁</span> Helm</div>
+        <div class="stack-tool"><span class="icon">🔗</span> Istio</div>
+      </div>
+    </div>
+    <div class="stack-cat">
+      <div class="stack-cat-label">Monitoring & Observability</div>
+      <div class="stack-tools">
+        <div class="stack-tool"><span class="icon">📈</span> Prometheus</div>
+        <div class="stack-tool"><span class="icon">📊</span> Grafana</div>
+        <div class="stack-tool"><span class="icon">🐶</span> Datadog</div>
+        <div class="stack-tool"><span class="icon">🔍</span> New Relic</div>
+        <div class="stack-tool"><span class="icon">📦</span> ELK Stack</div>
+      </div>
+    </div>
+    <div class="stack-cat">
+      <div class="stack-cat-label">Automation & IaC</div>
+      <div class="stack-tools">
+        <div class="stack-tool"><span class="icon">🏗️</span> Terraform</div>
+        <div class="stack-tool"><span class="icon">🤖</span> Ansible</div>
+        <div class="stack-tool"><span class="icon">⚙️</span> Jenkins</div>
+        <div class="stack-tool"><span class="icon">🐙</span> GitHub Actions</div>
+      </div>
+    </div>
+    <div class="stack-cat">
+      <div class="stack-cat-label">Incident Management</div>
+      <div class="stack-tools">
+        <div class="stack-tool"><span class="icon">📟</span> PagerDuty</div>
+        <div class="stack-tool"><span class="icon">🔔</span> Opsgenie</div>
+        <div class="stack-tool"><span class="icon">💬</span> Slack Bots</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── ODC SECTION ─────────── -->
+<section class="odc-section" id="odc">
+  <div class="section-label reveal">Offshore Dev Center</div>
+  <h2 class="section-title reveal reveal-delay-1">Dedicated Engineering<br>Teams, On Demand</h2>
+  <p class="section-sub reveal reveal-delay-2">
+    Full-stack Agile squads that plug directly into your organization — skilled, DevOps-native, and SRE-aware.
+  </p>
+
+  <div class="odc-grid">
+    <div class="odc-features reveal">
+      <div class="odc-feature">
+        <div class="odc-feature-icon">🔗</div>
+        <div>
+          <div class="odc-feature-title">Seamless Integration</div>
+          <div class="odc-feature-desc">Your tools, your workflows, your rituals. We join your standups, your Jira, your Slack — not the other way around.</div>
+        </div>
+      </div>
+      <div class="odc-feature">
+        <div class="odc-feature-icon">📐</div>
+        <div>
+          <div class="odc-feature-title">Full Stack Coverage</div>
+          <div class="odc-feature-desc">React, Next.js, Java Spring Boot, Python FastAPI, Node.js, MySQL, PostgreSQL — whatever your stack demands.</div>
+        </div>
+      </div>
+      <div class="odc-feature">
+        <div class="odc-feature-icon">🏃</div>
+        <div>
+          <div class="odc-feature-title">Agile Sprint Delivery</div>
+          <div class="odc-feature-desc">2-week sprint cycles, velocity tracking, and transparent delivery — backed by SRE-grade deployment practices.</div>
+        </div>
+      </div>
+      <div class="odc-feature">
+        <div class="odc-feature-icon">💰</div>
+        <div>
+          <div class="odc-feature-title">Cost-Effective Scale</div>
+          <div class="odc-feature-desc">Senior engineering talent at 60–70% cost vs in-house hiring. Scale up in 2 weeks, scale down with zero friction.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="odc-board reveal reveal-delay-2">
+      <div class="odc-board-header">
+        <span class="odc-board-title">Sprint Board — Client: Placibo Technologies</span>
+        <span class="odc-board-status"><div class="pulse-dot" style="display:inline-block; margin-right:5px;"></div>Sprint 12 Active</span>
+      </div>
+      <div class="sprint-cols">
+        <div class="sprint-col-inner">
+          <div class="sprint-col">
+            <div class="sprint-header">In Progress <span class="sprint-count">3</span></div>
+            <div class="sprint-cards">
+              <div class="sprint-card">
+                <div class="sprint-card-title">SRE Dashboard v2 API</div>
+                <div class="sprint-card-meta">MX-0041 · 5 pts</div>
+                <span class="sprint-card-tag tag-be">Backend</span>
+              </div>
+              <div class="sprint-card">
+                <div class="sprint-card-title">Alert Rule Engine UI</div>
+                <div class="sprint-card-meta">MX-0043 · 3 pts</div>
+                <span class="sprint-card-tag tag-fe">Frontend</span>
+              </div>
+              <div class="sprint-card">
+                <div class="sprint-card-title">K8s Auto-Scaling Config</div>
+                <div class="sprint-card-meta">MX-0044 · 8 pts</div>
+                <span class="sprint-card-tag tag-infra">Infra</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sprint-col-inner" style="border-left: 1px solid var(--border);">
+          <div class="sprint-col">
+            <div class="sprint-header">Review <span class="sprint-count">2</span></div>
+            <div class="sprint-cards">
+              <div class="sprint-card">
+                <div class="sprint-card-title">MySQL Query Optimizer</div>
+                <div class="sprint-card-meta">MX-0038 · 5 pts</div>
+                <span class="sprint-card-tag tag-be">Backend</span>
+              </div>
+              <div class="sprint-card">
+                <div class="sprint-card-title">Login Flow SSO</div>
+                <div class="sprint-card-meta">MX-0039 · 3 pts</div>
+                <span class="sprint-card-tag tag-fe">Frontend</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sprint-col-inner" style="border-left: 1px solid var(--border);">
+          <div class="sprint-col">
+            <div class="sprint-header">Done <span class="sprint-count">5</span></div>
+            <div class="sprint-cards">
+              <div class="sprint-card">
+                <div class="sprint-card-title">Grafana Alerts Setup</div>
+                <div class="sprint-card-meta">MX-0031 · 5 pts ✓</div>
+                <span class="sprint-card-tag tag-infra">Infra</span>
+              </div>
+              <div class="sprint-card">
+                <div class="sprint-card-title">CI/CD Pipeline Terraform</div>
+                <div class="sprint-card-meta">MX-0032 · 8 pts ✓</div>
+                <span class="sprint-card-tag tag-infra">Infra</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── CONTACT CTA ─────────── -->
+<section class="cta-section" id="contact">
+  <div class="section-label reveal" style="justify-content: center;">Get Started</div>
+  <h2 class="section-title reveal reveal-delay-1">
+    Talk to Our SRE Team Today
+  </h2>
+  <p class="reveal reveal-delay-2">
+    Whether you need 24×7 infrastructure monitoring or a dedicated dev squad,
+    we're ready to engineer your reliability roadmap.
+  </p>
+
+  <div class="hero-cta-row reveal reveal-delay-2">
+    <a href="mailto:hello@mavision.in" class="btn-primary">Send Us an Email</a>
+    <a href="#" class="btn-outline">Connect on LinkedIn</a>
+  </div>
+
+  <div class="onboarding-row reveal reveal-delay-3">
+    <div class="onboard-item"><span class="check">✓</span> 24×7 SRE coverage & global support</div>
+    <div class="onboard-item"><span class="check">✓</span> Live in 3–5 days</div>
+    <div class="onboard-item"><span class="check">✓</span> Guaranteed SLAs with reporting</div>
+    <div class="onboard-item"><span class="check">✓</span> Cost-effective vs in-house SRE</div>
+  </div>
+</section>
+
+<!-- ─────────── FOOTER ─────────── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="margin-bottom: 1rem; display: inline-flex;">
+        <div class="logo-icon">MX</div>
+        Monitronix<span class="logo-dot">.</span>
+      </a>
+      <p>Engineering high-performance, ultra-reliable infrastructure for modern enterprises. A product of Mavi Solution Pvt. Ltd.</p>
+      <div style="margin-top: 1.25rem; display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.7rem; color: var(--g);">
+        <div class="pulse-dot"></div>
+        All Systems Operational
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#ai">AI Advantage</a></li>
+        <li><a href="#odc">Dev Center</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">SRE as a Service</a></li>
+        <li><a href="#">Monitoring & Observability</a></li>
+        <li><a href="#">DevOps Automation</a></li>
+        <li><a href="#">CloudOps</a></li>
+        <li><a href="#">Web Hosting</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">hello@mavision.in</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Mavi Solution Pvt. Ltd. All Rights Reserved.</div>
+    <div class="footer-status">
+      <div class="pulse-dot"></div>
+      NODE_ID: 882-XQ-CLUSTER · RELIABILITY PROTOCOLS ACTIVE
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── NAVBAR SCROLL ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ── SCROLL REVEAL ── */
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      /* Trigger SLA bars */
+      e.target.querySelectorAll('.sla-animated').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+/* ── COUNTER ANIMATION ── */
+function animateCounter(el) {
+  const target = parseFloat(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const prefix = el.dataset.prefix || '';
+  const decimals = parseInt(el.dataset.decimals || 0);
+  const duration = 1800;
+  const start = performance.now();
+  function step(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    const val = (ease * target).toFixed(decimals);
+    el.textContent = prefix + val + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+const co = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.counter').forEach(animateCounter);
+      co.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.metrics-grid').forEach(el => co.observe(el));
+
+/* Hero metric counters */
+const ho = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('[data-count]').forEach(el => {
+        const target = parseFloat(el.dataset.count);
+        const suffix = el.dataset.suffix || '';
+        const prefix = el.dataset.prefix || '';
+        const decimals = target % 1 !== 0 ? 2 : 0;
+        const dur = 1600; const st = performance.now();
+        function step(now) {
+          const prog = Math.min((now - st) / dur, 1);
+          const ease = 1 - Math.pow(1 - prog, 3);
+          el.textContent = prefix + (ease * target).toFixed(decimals) + suffix;
+          if (prog < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+      ho.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.hero-metrics').forEach(el => ho.observe(el));
+
+/* ── ALERT GRID GENERATOR ── */
+const types = ['crit','warn','warn','info','crit','warn','info','info'];
+const alertGrid = document.getElementById('alert-grid');
+if (alertGrid) {
+  for (let i = 0; i < 72; i++) {
+    const d = document.createElement('div');
+    d.className = 'alert-dot ' + types[i % types.length];
+    d.style.setProperty('--d', i);
+    alertGrid.appendChild(d);
+  }
+}
+
+/* ── VIZ TAB TOGGLE ── */
+function switchViz(tab) {
+  document.getElementById('viz-before').style.display = tab === 'before' ? 'block' : 'none';
+  document.getElementById('viz-after').style.display = tab === 'after' ? 'block' : 'none';
+  document.getElementById('tab-before').classList.toggle('active', tab === 'before');
+  document.getElementById('tab-after').classList.toggle('active', tab === 'after');
+}
+
+/* ── MARQUEE BUILD ── */
+const marqueeItems = [
+  'AWS', 'Azure', 'GCP', 'Kubernetes', 'Docker', 'Terraform',
+  'Grafana', 'Prometheus', 'Datadog', 'PagerDuty', 'Jenkins',
+  'Ansible', 'Opsgenie', 'ELK Stack', 'New Relic', 'GitHub Actions'
+];
+const inner = document.getElementById('marquee-inner');
+if (inner) {
+  const html = marqueeItems.map(t =>
+    `<div class="marquee-item"><div class="dot"></div>${t}</div>`
+  ).join('');
+  inner.innerHTML = html + html;
+}
+</script>
+</body>
+</html>

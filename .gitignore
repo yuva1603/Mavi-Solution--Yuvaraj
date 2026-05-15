@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+target/
+bin/
+
+# Testing
+coverage/
+
+# Next.js
+.next/
+out/
+
+# Production
+build/
+dist/
+
+# IDEs and Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+.classpath
+.factorypath
+.project
+.settings/
+
+# Misc
+.DS_Store
+*.pem
+*.log
+.env*
+.vercel
+
+# Java/Maven specific
+*.class
+*.jar
+*.war
+*.ear
